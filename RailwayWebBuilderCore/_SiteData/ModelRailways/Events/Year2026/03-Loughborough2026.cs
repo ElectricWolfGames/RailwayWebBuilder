@@ -18,7 +18,7 @@ public class Loughborough2026 : ModelEventPageDetails, IBlogger
         ImagesPath = Constants.RawDataPath + @"ModelEvents\2026-08-22 Loughborough model railway exhibition";
         TripDate = new DateTime(2026, 08, 22);
 
-        YouTubeLink = "https://www.youtube.com/embed/???????";
+        YouTubeLink = "https://www.youtube.com/embed/AYiXyUt0ttk";
         ImageFolder = "20260822-Loughborough";
         Title = "Soar Valley Model Railway Club 2026";
         ImagePreview = "IMG_9194-thumb.JPG";
