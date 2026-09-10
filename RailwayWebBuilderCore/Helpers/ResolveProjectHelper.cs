@@ -28,6 +28,23 @@ public static class ResolveProjectHelper
     private const string CompositionMarker = "Composition {";
 
     /// <summary>
+    /// Trims to a whole word, so a description does not stop mid word.
+    /// </summary>
+    public static string Cap(string text, int maxLength)
+    {
+        if (string.IsNullOrWhiteSpace(text) || text.Length <= maxLength)
+            return text ?? string.Empty;
+
+        string trimmed = text.Substring(0, maxLength - 3);
+        int lastSpace = trimmed.LastIndexOf(' ');
+
+        if (lastSpace > 0)
+            trimmed = trimmed.Substring(0, lastSpace);
+
+        return trimmed.TrimEnd(',', '.', ';', ' ') + "...";
+    }
+
+    /// <summary>
     /// Writes a copy of the template with its TITLE and DESCRIPTION placeholders replaced.
     /// </summary>
     public static bool Write(string templateDrp, string outputDrp, string title, string description)
@@ -67,23 +84,6 @@ public static class ResolveProjectHelper
             if (Directory.Exists(workingFolder))
                 Directory.Delete(workingFolder, true);
         }
-    }
-
-    /// <summary>
-    /// Trims to a whole word, so a description does not stop mid word.
-    /// </summary>
-    public static string Cap(string text, int maxLength)
-    {
-        if (string.IsNullOrWhiteSpace(text) || text.Length <= maxLength)
-            return text ?? string.Empty;
-
-        string trimmed = text.Substring(0, maxLength - 3);
-        int lastSpace = trimmed.LastIndexOf(' ');
-
-        if (lastSpace > 0)
-            trimmed = trimmed.Substring(0, lastSpace);
-
-        return trimmed.TrimEnd(',', '.', ';', ' ') + "...";
     }
 
     private static byte[] Deflate(byte[] data)

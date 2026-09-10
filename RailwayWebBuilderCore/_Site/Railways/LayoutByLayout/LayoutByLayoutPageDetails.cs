@@ -79,37 +79,6 @@ public class LayoutByLayoutPageDetails : PageDetails
         WebPage.Output();
     }
 
-    private string AddImages()
-    {
-        HTMLBuilder htmBuilder = new();
-
-        HTMLHelper.Gallery.AddGalleryHeader(htmBuilder, null);
-        foreach (var lp in LayoutByLayoutDetails.Images)
-        {
-            string folder = $"../{Constants.ModelEvents}/{lp.Folder}/";
-
-            HTMLHelper.AddImageToGallery(folder, lp, htmBuilder);
-        }
-        HTMLHelper.Gallery.AddGalleryFooter(htmBuilder);
-        return htmBuilder.Output();
-    }
-
-    private string Jumbotron()
-    {
-        StringBuilder stringBuilder = new();
-
-        stringBuilder.AppendLine("<div class='card bg-light border-0 mb-4'>");
-        stringBuilder.AppendLine("<div class='card-body'>");
-        stringBuilder.AppendLine($"<h1 class='card-title mb-1'>{DisplayTitle}</h1>");
-        stringBuilder.AppendLine($"<p class='text-muted mb-2'>{LayoutDetails.GaugeName}</p>");
-        if (!string.IsNullOrWhiteSpace(LayoutByLayoutDetails.Description))
-            stringBuilder.AppendLine($"<p class='mb-0'>{LayoutByLayoutDetails.Description}</p>");
-        stringBuilder.AppendLine("</div>");
-        stringBuilder.AppendLine("</div>");
-
-        return stringBuilder.ToString();
-    }
-
     /// <summary>
     /// YouTube share links are stored on the layouts, but only the /embed/ form
     /// can be framed, so convert the youtu.be and watch?v= forms across.
@@ -141,6 +110,31 @@ public class LayoutByLayoutPageDetails : PageDetails
         return link;
     }
 
+    private static string VideoFrame(string videoLink, string title)
+    {
+        StringBuilder sb = new();
+        sb.AppendLine("<div class='embed-responsive embed-responsive-16by9'>");
+        sb.AppendLine($"<iframe class='embed-responsive-item' src='{ToEmbedLink(videoLink)}' title='{title}' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen></iframe>");
+        sb.AppendLine("</div>");
+
+        return sb.ToString();
+    }
+
+    private string AddImages()
+    {
+        HTMLBuilder htmBuilder = new();
+
+        HTMLHelper.Gallery.AddGalleryHeader(htmBuilder, null);
+        foreach (var lp in LayoutByLayoutDetails.Images)
+        {
+            string folder = $"../{Constants.ModelEvents}/{lp.Folder}/";
+
+            HTMLHelper.AddImageToGallery(folder, lp, htmBuilder);
+        }
+        HTMLHelper.Gallery.AddGalleryFooter(htmBuilder);
+        return htmBuilder.Output();
+    }
+
     /// <summary>
     /// The first video leads the page, above the gallery.
     /// </summary>
@@ -158,6 +152,48 @@ public class LayoutByLayoutPageDetails : PageDetails
         sb.AppendLine("</div>");
         sb.AppendLine("</div>");
 
+        return sb.ToString();
+    }
+
+    private string Jumbotron()
+    {
+        StringBuilder stringBuilder = new();
+
+        stringBuilder.AppendLine("<div class='card bg-light border-0 mb-4'>");
+        stringBuilder.AppendLine("<div class='card-body'>");
+        stringBuilder.AppendLine($"<h1 class='card-title mb-1'>{DisplayTitle}</h1>");
+        stringBuilder.AppendLine($"<p class='text-muted mb-2'>{LayoutDetails.GaugeName}</p>");
+        if (!string.IsNullOrWhiteSpace(LayoutByLayoutDetails.Description))
+            stringBuilder.AppendLine($"<p class='mb-0'>{LayoutByLayoutDetails.Description}</p>");
+        stringBuilder.AppendLine("</div>");
+        stringBuilder.AppendLine("</div>");
+
+        return stringBuilder.ToString();
+    }
+
+    private string NavButtons()
+    {
+        StringBuilder sb = new();
+
+        sb.AppendLine("<div class='d-flex justify-content-between mb-4'>");
+
+        if (Pre != LayoutNamesEnums.None)
+        {
+            var preDetails = new LayoutDetails(Pre);
+            sb.AppendLine($"<a href='{preDetails.NameEnum}.html' class='btn btn-outline-secondary'>&larr; {preDetails.Name}</a>");
+        }
+        else
+            sb.AppendLine("<span></span>");
+
+        if (Post != LayoutNamesEnums.None)
+        {
+            var postDetails = new LayoutDetails(Post);
+            sb.AppendLine($"<a href='{postDetails.NameEnum}.html' class='btn btn-outline-secondary'>{postDetails.Name} &rarr;</a>");
+        }
+        else
+            sb.AppendLine("<span></span>");
+
+        sb.AppendLine("</div>");
         return sb.ToString();
     }
 
@@ -190,16 +226,6 @@ public class LayoutByLayoutPageDetails : PageDetails
         return sb.ToString();
     }
 
-    private static string VideoFrame(string videoLink, string title)
-    {
-        StringBuilder sb = new();
-        sb.AppendLine("<div class='embed-responsive embed-responsive-16by9'>");
-        sb.AppendLine($"<iframe class='embed-responsive-item' src='{ToEmbedLink(videoLink)}' title='{title}' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen></iframe>");
-        sb.AppendLine("</div>");
-
-        return sb.ToString();
-    }
-
     private List<string> Videos()
     {
         if (LayoutByLayoutDetails.LayoutByLayoutVideos == null)
@@ -208,31 +234,5 @@ public class LayoutByLayoutPageDetails : PageDetails
         return LayoutByLayoutDetails.LayoutByLayoutVideos
             .Where(video => !string.IsNullOrWhiteSpace(video))
             .ToList();
-    }
-
-    private string NavButtons()
-    {
-        StringBuilder sb = new();
-
-        sb.AppendLine("<div class='d-flex justify-content-between mb-4'>");
-
-        if (Pre != LayoutNamesEnums.None)
-        {
-            var preDetails = new LayoutDetails(Pre);
-            sb.AppendLine($"<a href='{preDetails.NameEnum}.html' class='btn btn-outline-secondary'>&larr; {preDetails.Name}</a>");
-        }
-        else
-            sb.AppendLine("<span></span>");
-
-        if (Post != LayoutNamesEnums.None)
-        {
-            var postDetails = new LayoutDetails(Post);
-            sb.AppendLine($"<a href='{postDetails.NameEnum}.html' class='btn btn-outline-secondary'>{postDetails.Name} &rarr;</a>");
-        }
-        else
-            sb.AppendLine("<span></span>");
-
-        sb.AppendLine("</div>");
-        return sb.ToString();
     }
 }

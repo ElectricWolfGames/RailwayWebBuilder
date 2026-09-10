@@ -109,6 +109,35 @@ public class DesignerListPage : PageDetails
         }
     }
 
+    internal static Dictionary<string, string> BuildCollectionLookup()
+    {
+        var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var type in Assembly.GetExecutingAssembly().GetTypes()
+            .Where(t => t.IsSubclassOf(typeof(SteamClassBase)) && !t.IsAbstract))
+        {
+            try
+            {
+                var sc = (SteamClassBase)Activator.CreateInstance(type);
+                if (sc.LocoNumbers.Count > 0)
+                    result[sc.ClassName.Trim()] = sc.LocoNumbers[0].Number;
+            }
+            catch { }
+        }
+        return result;
+    }
+
+    internal static string GetRailwayColor(string code)
+    {
+        UKSteamLocomotiveData.RailwayColors.TryGetValue(code, out string color);
+        return color ?? "#6c757d";
+    }
+
+    internal static string ToSlug(string value)
+    {
+        var s = Regex.Replace(value.ToLowerInvariant(), @"[^a-z0-9]", "-");
+        return Regex.Replace(s, @"-+", "-").Trim('-');
+    }
+
     private static string BuildCareerLabel(List<DesignerInfo> posts)
     {
         var first = posts[0];
@@ -171,49 +200,6 @@ public class DesignerListPage : PageDetails
         return sb.ToString();
     }
 
-    /// <summary>
-    /// Who took this post over. Normally the next appointment on the same railway; where the
-    /// department passed to another company — the Grouping, or nationalisation — the designer
-    /// data names the successor outright.
-    /// </summary>
-    private static DesignerInfo SuccessorOf(DesignerInfo post)
-    {
-        if (!string.IsNullOrEmpty(post.SucceededBy))
-        {
-            var named = UKSteamLocomotiveData.AllDesigners
-                .Where(d => d.Name == post.SucceededBy)
-                .OrderBy(d => d.ActiveFrom)
-                .ToList();
-
-            // The post the successor held when the handover happened.
-            return named.FirstOrDefault(d => d.ActiveTo >= post.ActiveTo) ?? named.FirstOrDefault();
-        }
-
-        return UKSteamLocomotiveData.AllDesigners
-            .Where(d => d.RailwayCode == post.RailwayCode && d.Name != post.Name && d.ActiveFrom > post.ActiveFrom)
-            .OrderBy(d => d.ActiveFrom)
-            .FirstOrDefault();
-    }
-
-    /// <summary>
-    /// The reverse of <see cref="SuccessorOf"/>, so the two always agree. Several pre-Grouping
-    /// designers hand over to the same person, so the one who left office latest is the one they
-    /// took over from; a genuine tie — the four Big Four CMEs at nationalisation — gives none.
-    /// </summary>
-    private static DesignerInfo PredecessorOf(DesignerInfo post)
-    {
-        var candidates = UKSteamLocomotiveData.AllDesigners
-            .Where(d => d.ActiveTo <= post.ActiveFrom && SuccessorOf(d) == post)
-            .ToList();
-
-        if (candidates.Count == 0)
-            return null;
-
-        int latest = candidates.Max(c => c.ActiveTo);
-        var closest = candidates.Where(c => c.ActiveTo == latest).ToList();
-        return closest.Count == 1 ? closest[0] : null;
-    }
-
     private static string BuildSuccessionButtons(List<DesignerInfo> posts)
     {
         var sb = new StringBuilder();
@@ -247,32 +233,46 @@ public class DesignerListPage : PageDetails
         return sb.ToString();
     }
 
-    internal static Dictionary<string, string> BuildCollectionLookup()
+    /// <summary>
+    /// The reverse of <see cref="SuccessorOf"/>, so the two always agree. Several pre-Grouping
+    /// designers hand over to the same person, so the one who left office latest is the one they
+    /// took over from; a genuine tie — the four Big Four CMEs at nationalisation — gives none.
+    /// </summary>
+    private static DesignerInfo PredecessorOf(DesignerInfo post)
     {
-        var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var type in Assembly.GetExecutingAssembly().GetTypes()
-            .Where(t => t.IsSubclassOf(typeof(SteamClassBase)) && !t.IsAbstract))
+        var candidates = UKSteamLocomotiveData.AllDesigners
+            .Where(d => d.ActiveTo <= post.ActiveFrom && SuccessorOf(d) == post)
+            .ToList();
+
+        if (candidates.Count == 0)
+            return null;
+
+        int latest = candidates.Max(c => c.ActiveTo);
+        var closest = candidates.Where(c => c.ActiveTo == latest).ToList();
+        return closest.Count == 1 ? closest[0] : null;
+    }
+
+    /// <summary>
+    /// Who took this post over. Normally the next appointment on the same railway; where the
+    /// department passed to another company — the Grouping, or nationalisation — the designer
+    /// data names the successor outright.
+    /// </summary>
+    private static DesignerInfo SuccessorOf(DesignerInfo post)
+    {
+        if (!string.IsNullOrEmpty(post.SucceededBy))
         {
-            try
-            {
-                var sc = (SteamClassBase)Activator.CreateInstance(type);
-                if (sc.LocoNumbers.Count > 0)
-                    result[sc.ClassName.Trim()] = sc.LocoNumbers[0].Number;
-            }
-            catch { }
+            var named = UKSteamLocomotiveData.AllDesigners
+                .Where(d => d.Name == post.SucceededBy)
+                .OrderBy(d => d.ActiveFrom)
+                .ToList();
+
+            // The post the successor held when the handover happened.
+            return named.FirstOrDefault(d => d.ActiveTo >= post.ActiveTo) ?? named.FirstOrDefault();
         }
-        return result;
-    }
 
-    internal static string GetRailwayColor(string code)
-    {
-        UKSteamLocomotiveData.RailwayColors.TryGetValue(code, out string color);
-        return color ?? "#6c757d";
-    }
-
-    internal static string ToSlug(string value)
-    {
-        var s = Regex.Replace(value.ToLowerInvariant(), @"[^a-z0-9]", "-");
-        return Regex.Replace(s, @"-+", "-").Trim('-');
+        return UKSteamLocomotiveData.AllDesigners
+            .Where(d => d.RailwayCode == post.RailwayCode && d.Name != post.Name && d.ActiveFrom > post.ActiveFrom)
+            .OrderBy(d => d.ActiveFrom)
+            .FirstOrDefault();
     }
 }

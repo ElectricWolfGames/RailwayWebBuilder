@@ -24,22 +24,24 @@ public class SteamReferencePageDetails : PageDetails
     public string CategoryLabel { get; set; } = string.Empty;
     public Dictionary<string, string> CollectionLookup { get; set; } = new();
     public string Description { get; set; } = string.Empty;
+
+    // Optional block rendered inside the description card, below the text.
+    public string DescriptionFooterHtml { get; set; } = string.Empty;
+
     public List<SteamLocoEntry> Entries { get; set; } = new();
     public string OutputSlug { get; set; } = string.Empty;
     public string OutputSubPath { get; set; } = string.Empty;
-    public string RefTitle { get; set; } = string.Empty;
-
-    // Designer pages list the classes in build order; other reference pages stay alphabetical.
-    public bool SortByBuildDate { get; set; }
-
-    // The Steam/Diesel/Wagons/Coaches bar suits the stock reference pages, not the biography pages.
-    public bool ShowStockTypeLinks { get; set; } = true;
 
     // Optional block rendered under the description; the designer pages use it for career details.
     public string ProfileHtml { get; set; } = string.Empty;
 
-    // Optional block rendered inside the description card, below the text.
-    public string DescriptionFooterHtml { get; set; } = string.Empty;
+    public string RefTitle { get; set; } = string.Empty;
+
+    // The Steam/Diesel/Wagons/Coaches bar suits the stock reference pages, not the biography pages.
+    public bool ShowStockTypeLinks { get; set; } = true;
+
+    // Designer pages list the classes in build order; other reference pages stay alphabetical.
+    public bool SortByBuildDate { get; set; }
 
     public override void CreatePage()
     {
