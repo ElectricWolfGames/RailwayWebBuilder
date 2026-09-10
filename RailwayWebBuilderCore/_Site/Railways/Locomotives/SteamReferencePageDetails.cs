@@ -29,6 +29,18 @@ public class SteamReferencePageDetails : PageDetails
     public string OutputSubPath { get; set; } = string.Empty;
     public string RefTitle { get; set; } = string.Empty;
 
+    // Designer pages list the classes in build order; other reference pages stay alphabetical.
+    public bool SortByBuildDate { get; set; }
+
+    // The Steam/Diesel/Wagons/Coaches bar suits the stock reference pages, not the biography pages.
+    public bool ShowStockTypeLinks { get; set; } = true;
+
+    // Optional block rendered under the description; the designer pages use it for career details.
+    public string ProfileHtml { get; set; } = string.Empty;
+
+    // Optional block rendered inside the description card, below the text.
+    public string DescriptionFooterHtml { get; set; } = string.Empty;
+
     public override void CreatePage()
     {
         DisplayTitle = RefTitle;
@@ -40,16 +52,24 @@ public class SteamReferencePageDetails : PageDetails
 
         WebPage.Append("<div class='container mt-4'>");
         WebPage.Append(LocoRef.CreateHero(this));
-        WebPage.Append(LocoRef.CreateGroups(this, "../"));
 
-        if (!string.IsNullOrEmpty(Description))
+        if (ShowStockTypeLinks)
+            WebPage.Append(LocoRef.CreateGroups(this, "../"));
+
+        if (!string.IsNullOrEmpty(Description) || !string.IsNullOrEmpty(DescriptionFooterHtml))
         {
             WebPage.Append("<div class='card bg-light mb-4'><div class='card-body'>");
             if (!string.IsNullOrEmpty(CategoryLabel))
                 WebPage.Append($"<h5 class='text-muted mb-2'>{CategoryLabel}</h5>");
-            WebPage.Append($"<p class='mb-0'>{Description}</p>");
+            if (!string.IsNullOrEmpty(Description))
+                WebPage.Append($"<p class='mb-0'>{Description}</p>");
+            if (!string.IsNullOrEmpty(DescriptionFooterHtml))
+                WebPage.Append(DescriptionFooterHtml);
             WebPage.Append("</div></div>");
         }
+
+        if (!string.IsNullOrEmpty(ProfileHtml))
+            WebPage.Append(ProfileHtml);
 
         WebPage.Append(BuildLocosGrid());
 
@@ -64,12 +84,26 @@ public class SteamReferencePageDetails : PageDetails
         WebPage.Output();
     }
 
+    private static int FirstYear(string buildDate)
+    {
+        var match = System.Text.RegularExpressions.Regex.Match(buildDate ?? string.Empty, @"\d{4}");
+        return match.Success ? int.Parse(match.Value) : int.MaxValue;
+    }
+
     private string BuildLocosGrid()
     {
         var sb = new StringBuilder();
+
+        if (Entries.Count == 0)
+            return "<p class='text-muted'>No locomotive classes listed for this entry yet.</p>";
+
+        var ordered = SortByBuildDate
+            ? Entries.OrderBy(e => FirstYear(e.BuildDate)).ThenBy(e => e.ClassName)
+            : Entries.OrderBy(e => e.ClassName);
+
         sb.AppendLine("<div class='row'>");
 
-        foreach (var entry in Entries.OrderBy(e => e.ClassName))
+        foreach (var entry in ordered)
         {
             CollectionLookup.TryGetValue(entry.CollectionKey.Trim(), out string locoNumber);
             bool inCollection = !string.IsNullOrEmpty(entry.CollectionKey) && !string.IsNullOrEmpty(locoNumber);
