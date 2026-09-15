@@ -45,10 +45,12 @@ public class DieselClass33 : DieselClassBase
 
         LocoNumbers.AddRange(new[]
         {
+            new LocoDetails("33103"),
+            new LocoDetails("33108"),
+            new LocoDetails("33116"),
             new LocoDetails("33201"),
             new LocoDetails("D6508"),
             new LocoDetails("D6535"),
-            new LocoDetails("33108")
             });
     }
 }

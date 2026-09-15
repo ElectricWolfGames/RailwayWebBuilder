@@ -46,14 +46,14 @@ public class DieselClass20 : DieselClassBase
         Keywords.Add("heritage railway");
 
         LocoNumbers.AddRange(new[] {
+            new LocoDetails("20048"),
+            new LocoDetails("20189"),
+            new LocoDetails("20227"),
+            new LocoDetails("20302"),
+            new LocoDetails("20311"),
+            new LocoDetails("D8001"),
             new LocoDetails("D8098"),
             new LocoDetails("D8154"),
-            new LocoDetails("20189"),
-            new LocoDetails("20048"),
-            new LocoDetails("D8001"),
-
-            new LocoDetails("20311"),
-            new LocoDetails("20302"),
           });
     }
 }
