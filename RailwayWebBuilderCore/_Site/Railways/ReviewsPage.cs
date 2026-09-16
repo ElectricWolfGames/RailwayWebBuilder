@@ -6,17 +6,17 @@ using System.Linq;
 using System.Net;
 using System.Text;
 
-namespace RailwayWebBuilderCore._Site.Railways.LocoReviews;
+namespace RailwayWebBuilderCore._Site.Railways.Reviews;
 
-[PageTitle("LocoReviews.html")]
+[PageTitle("Reviews.html")]
 [Navigation(NavigationTypes.Main, 1)]
-public class LocoReviewsPage : PageDetails
+public class ReviewsPage : PageDetails
 {
-    public LocoReviewsPage()
+    public ReviewsPage()
     {
         WebPage = new WebPage(this);
-        DisplayTitle = "Loco Reviews";
-        MenuTitle = "Loco Reviews";
+        DisplayTitle = "Reviews";
+        MenuTitle = "Reviews";
 
         Keywords.AddRange(new[]
         {
@@ -33,22 +33,22 @@ public class LocoReviewsPage : PageDetails
         WebPage.StartBody();
 
         WebPage.Append("<div class='container mt-4'>");
-        WebPage.Append("<h2>Loco Reviews</h2>");
+        WebPage.Append("<h2>Reviews</h2>");
         WebPage.Append("<p class='lead mb-2'>Our reviews of model railway locomotives and wagons, with a closer look at the detail and how they run.</p>");
-        WebPage.Append($@"<p class='mb-4'><a href='https://www.youtube.com/playlist?list={LocoReview.PlaylistId}'
+        WebPage.Append($@"<p class='mb-4'><a href='https://www.youtube.com/playlist?list={Review.PlaylistId}'
   class='btn btn-danger' target='_blank'>&#9654; Watch the full playlist on YouTube</a></p>");
 
         WebPage.Append(BuildFilterBar());
 
-        foreach (string category in new[] { LocoReview.Locomotive, LocoReview.Wagon })
+        foreach (string category in new[] { Review.Locomotive, Review.Wagon })
         {
-            var reviews = LocoReview.All.Where(r => r.Category == category).ToList();
+            var reviews = Review.All.Where(r => r.Category == category).ToList();
             if (reviews.Count == 0)
                 continue;
 
             WebPage.Append($"<h4 class='mt-4 mb-3 review-group'>{category}s</h4>");
             WebPage.Append("<div class='row review-group-row'>");
-            foreach (LocoReview review in reviews)
+            foreach (Review review in reviews)
                 WebPage.Append(BuildCard(review));
             WebPage.Append("</div>");
         }
@@ -58,21 +58,22 @@ public class LocoReviewsPage : PageDetails
         WebPage.Output();
     }
 
-    private static string BuildCard(LocoReview review)
+    private static string BuildCard(Review review)
     {
         string title = WebUtility.HtmlEncode(review.Title);
+        string watchUrl = WebUtility.HtmlEncode(review.WatchUrl);
         string tagList = string.Join("|", review.Tags.Prepend(review.Category));
 
         var sb = new StringBuilder();
         sb.AppendLine($"<div class='col-md-4 mb-4 review-card' data-tags='{tagList}'>");
         sb.AppendLine("<div class='card h-100'>");
 
-        sb.AppendLine($@"  <a href='{review.WatchUrl}' target='_blank'>
+        sb.AppendLine($@"  <a href='{watchUrl}' target='_blank'>
     <img src='{review.ThumbnailUrl}' class='card-img-top' alt='{title}' loading='lazy' style='object-fit:cover;height:180px;'>
   </a>");
 
         sb.AppendLine("  <div class='card-body d-flex flex-column'>");
-        sb.AppendLine($"    <h6 class='card-title'><a href='{review.WatchUrl}' target='_blank'>{title}</a></h6>");
+        sb.AppendLine($"    <h6 class='card-title'><a href='{watchUrl}' target='_blank'>{title}</a></h6>");
         sb.AppendLine($"    <p class='text-muted small mb-2'>&#9201; {review.Duration}</p>");
 
         if (review.Tags.Count > 0)
@@ -83,7 +84,7 @@ public class LocoReviewsPage : PageDetails
             sb.AppendLine("    </div>");
         }
 
-        sb.AppendLine($"    <a href='{review.WatchUrl}' target='_blank' class='btn btn-sm btn-outline-primary mt-auto'>&#9654; Watch on YouTube</a>");
+        sb.AppendLine($"    <a href='{watchUrl}' target='_blank' class='btn btn-sm btn-outline-primary mt-auto'>&#9654; Watch on YouTube</a>");
         sb.AppendLine("  </div>");
         sb.AppendLine("</div>");
         sb.AppendLine("</div>");
@@ -92,7 +93,7 @@ public class LocoReviewsPage : PageDetails
 
     private static string BuildFilterBar()
     {
-        var allTags = LocoReview.All
+        var allTags = Review.All
             .SelectMany(r => r.Tags.Prepend(r.Category))
             .Distinct()
             .OrderBy(t => t)

@@ -6,14 +6,14 @@ namespace RailwayWebBuilderCore._SiteData;
 /// One video from the "Loco Reviews" YouTube playlist, in playlist order.
 /// https://www.youtube.com/playlist?list=PLNf9gBDTdAH3IW8Y7GCf_xRjsH_GZXwGw
 /// </summary>
-public class LocoReview
+public class Review
 {
     public const string PlaylistId = "PLNf9gBDTdAH3IW8Y7GCf_xRjsH_GZXwGw";
 
     public const string Locomotive = "Locomotive";
     public const string Wagon = "Wagon";
 
-    public static readonly IReadOnlyList<LocoReview> All = new List<LocoReview>
+    public static readonly IReadOnlyList<Review> All = new List<Review>
     {
         new()
         {
