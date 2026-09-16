@@ -2,13 +2,13 @@
 
 namespace RailwayWebBuilderCore._SiteData.LocoRefs.Wagons;
 
-public class WagonTankA : WagonsClassBase
+public class WagonTank20T : WagonsClassBase
 {
-    public WagonTankA()
+    public WagonTank20T()
     {
         ClassName = "Tank A 20T";
         StockType = StockTypes.Wagon;
-        Paragraph1 = "Tank, 20T ";
+        Paragraph1 = "Tank, 20T";
         LoadCapacity = "20T";
 
         LocoNumbers.AddRange(new[]

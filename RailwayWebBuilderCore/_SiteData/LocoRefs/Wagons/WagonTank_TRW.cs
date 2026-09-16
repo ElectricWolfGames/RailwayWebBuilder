@@ -6,7 +6,7 @@ public class WagonTank_TRW : WagonsClassBase
 {
     public WagonTank_TRW()
     {
-        ClassName = "Tank TRW";
+        ClassName = "Tank TRW 6/002";
         StockType = StockTypes.Wagon;
         Paragraph1 = "Charles Roberts & Co 1958, Tank, TRW";
         Paragraph2 = "Diagram number: 6/002";
@@ -25,7 +25,7 @@ public class WagonTank_TRWa : WagonsClassBase
 {
     public WagonTank_TRWa()
     {
-        ClassName = "Tank TRW";
+        ClassName = "Tank TRW 6/668";
         StockType = StockTypes.Wagon;
         Paragraph1 = "Hurst Nelson 1959, Tank, TRW";
         Paragraph2 = "Diagram number: 6/668";
