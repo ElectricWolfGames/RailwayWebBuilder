@@ -6,6 +6,11 @@ public static class GoogleAdsHelper
     // every AdsBanner/AddSideAd call so the cut applies site-wide.
     private static int _adCounter;
 
+    /// <summary>
+    /// Ads are switched off for now. Set this to true to bring them back on every page.
+    /// </summary>
+    public static bool Enabled { get; set; }
+
     public static string AdsBanner
     {
         get
@@ -50,6 +55,9 @@ public static class GoogleAdsHelper
 
     private static bool ShouldShow()
     {
+        if (!Enabled)
+            return false;
+
         _adCounter++;
         return _adCounter % 4 == 0;
     }
