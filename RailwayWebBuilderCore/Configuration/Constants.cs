@@ -33,6 +33,7 @@ public static class Constants
     public const string GCRFolder = @"GCR\";
 
     public const string HeritageRailways = @"HeritageRailways";
+    public const string Reviews = @"Reviews";
 
     public const string HeritageRailwaysRoot = _aRootPath + HeritageRailways + @"\";
 

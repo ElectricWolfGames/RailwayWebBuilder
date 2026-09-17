@@ -56,25 +56,35 @@ public class ReviewsPage : PageDetails
         WebPage.Append("</div>");
         WebPage.EndBody();
         WebPage.Output();
+
+        // Generate individual review pages
+        foreach (var review in Review.All)
+        {
+            var page = new ReviewVideoPage { Review = review };
+            page.CreatePage();
+        }
     }
 
     private static string BuildCard(Review review)
     {
         string title = WebUtility.HtmlEncode(review.Title);
-        string watchUrl = WebUtility.HtmlEncode(review.WatchUrl);
+        string pageUrl = $"{review.VideoId}.html";
         string tagList = string.Join("|", review.Tags.Prepend(review.Category));
 
         var sb = new StringBuilder();
         sb.AppendLine($"<div class='col-md-4 mb-4 review-card' data-tags='{tagList}'>");
         sb.AppendLine("<div class='card h-100'>");
 
-        sb.AppendLine($@"  <a href='{watchUrl}' target='_blank'>
+        sb.AppendLine($@"  <a href='{pageUrl}'>
     <img src='{review.ThumbnailUrl}' class='card-img-top' alt='{title}' loading='lazy' style='object-fit:cover;height:180px;'>
   </a>");
 
         sb.AppendLine("  <div class='card-body d-flex flex-column'>");
-        sb.AppendLine($"    <h6 class='card-title'><a href='{watchUrl}' target='_blank'>{title}</a></h6>");
-        sb.AppendLine($"    <p class='text-muted small mb-2'>&#9201; {review.Duration}</p>");
+        sb.AppendLine($"    <h6 class='card-title'><a href='{pageUrl}'>{title}</a></h6>");
+        if (!string.IsNullOrEmpty(review.Model))
+            sb.AppendLine($"    <p class='text-muted small mb-1'>{WebUtility.HtmlEncode(review.Model)}</p>");
+
+        sb.AppendLine($"    <p class='text-muted small mb-2'>&#128197; {review.Published} &nbsp;&#9201; {review.Duration}</p>");
 
         if (review.Tags.Count > 0)
         {
@@ -84,7 +94,7 @@ public class ReviewsPage : PageDetails
             sb.AppendLine("    </div>");
         }
 
-        sb.AppendLine($"    <a href='{watchUrl}' target='_blank' class='btn btn-sm btn-outline-primary mt-auto'>&#9654; Watch on YouTube</a>");
+        sb.AppendLine($"    <a href='{pageUrl}' class='btn btn-sm btn-outline-primary mt-auto'>Watch Video &rarr;</a>");
         sb.AppendLine("  </div>");
         sb.AppendLine("</div>");
         sb.AppendLine("</div>");
