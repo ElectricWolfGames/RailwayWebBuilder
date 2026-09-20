@@ -1,0 +1,12 @@
+using RailwayWebBuilderCore.Enums;
+
+namespace RailwayWebBuilderCore._SiteData.ModelRailways.Layouts;
+
+internal class CorporationRoad : LayoutBase
+{
+    public CorporationRoad()
+    {
+        Name = LayoutNamesEnums.CorporationRoad;
+        Description = "It is the late 1980s: Kylie is topping the charts, the Sony Walkman is everyone's must-have accessory, the Cold War continues, Pac Man is being played in every amusement arcade, and British Rail is having its biggest shake-up since nationalisation. The Birkenhead Docks branch on the banks of the River Mersey was in decline, with traffic flows including grain to the Rank and Spillers mills, coal to the Co-operative depot at Birkenhead North, oil to the Pan Atlas terminal, and steel and general goods to the various warehouses. The line was the last bastion of Class 03 operation on the mainland, their lightweight design making them suitable traction for the tight radius curves in the Wallasey area. The 03s shared road space with the main A41 in the Duke Street area and could be seen bringing traffic to a standstill running down the middle of the road - a practice that would be frowned upon in today's health and safety conscious world. By the late 1980s the branch began to lose most of its traffic flows, accelerated by the closure of the Speedlink network; the last 03 finished in 1989, and by 1993 the branch was mothballed, the last traffic being household coal to the Co-operative depot. Most of the line remained intact until recently, and while some of the track bed is now a shared cycle lane the section from Canning Street to Rock Ferry is still extant, though very overgrown. Locomotives seen on Corporation Road include all four of the last 03s used on the branch - 03073, 03162, 03170 and 03189, all allocated to nearby Birkenhead North TMD - with the odd guest appearance of an Allerton or Chester based Class 08. Classes 25, 31, 37 and 47 are regular traction, with the odd appearance of classes 20, 45 and 56 as prototypically seen on the line. The line saw a regular Target 68 Speedlink trip to Ellesmere Port and Warrington with a variety of wagons, and a regular flow of grain to East Anglia using Grainflow Polybulks. The 03s shunted the wagons over the dock network, larger locomotives being unable to be used due to weight and size, and larger wagons such as Cargowaggons were pushed by the 03 and loose shunted - on the Wallasey side of the docks a large digger was used to push them into position for loading.";
+    }
+}

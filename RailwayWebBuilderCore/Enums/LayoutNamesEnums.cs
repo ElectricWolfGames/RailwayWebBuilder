@@ -181,7 +181,7 @@ public enum LayoutNamesEnums
     [DescriptionGauge("Power Station", Gauges.N_Gauge)]
     ThePowerStation,
 
-    [DescriptionGauge("Uppingham", Gauges.EM_Gauge)]
+    [DescriptionGauge("Uppingham", Gauges._3mm)]
     Uppingham,
 
     [DescriptionGauge("Purgatory Peak", Gauges.On30_Gauge)]
@@ -1121,7 +1121,7 @@ public enum LayoutNamesEnums
     [DescriptionGauge("Buxworth", Gauges.O_Gauge)]
     Buxworth,
 
-    [DescriptionGauge("The Electric Tram", Gauges.N_Gauge)]
+    [DescriptionGauge("The Electric Tramway", Gauges.OO_Gauge)]
     TheElectricTram,
 
     [DescriptionGauge("Robinson Heath", Gauges.N_Gauge)]
@@ -1641,5 +1641,137 @@ public enum LayoutNamesEnums
     Rolvenden,
 
     [DescriptionGauge("Kostritzer", Gauges.HO_Gauge)]
-    Kostritzer
+    Kostritzer,
+
+    [DescriptionGauge("Albert Road", Gauges.OO_Gauge)]
+    AlbertRoad,
+
+    [DescriptionGauge("Auswiss", Gauges.HO_Gauge)]
+    Auswiss,
+
+    [DescriptionGauge("Barton Road", Gauges.N_Gauge)]
+    BartonRoad,
+
+    [DescriptionGauge("Boomerang Lane", Gauges.OO_Gauge)]
+    BoomerangLane,
+
+    [DescriptionGauge("Branston & Heightington", Gauges.OO_Gauge)]
+    BranstonAndHeightington,
+
+    [DescriptionGauge("Brettell Road", Gauges.P4_Gauge)]
+    BrettellRoad,
+
+    [DescriptionGauge("Bristol Avon Bridge", Gauges.OO_Gauge)]
+    BristolAvonBridge,
+
+    [DescriptionGauge("Brunswick Yard", Gauges.OO_Gauge)]
+    BrunswickYard,
+
+    [DescriptionGauge("Cherry Willingham", Gauges._3mm)]
+    CherryWillingham,
+
+    [DescriptionGauge("Corporation Road", Gauges.OO_Gauge)]
+    CorporationRoad,
+
+    [DescriptionGauge("Cottleston", Gauges.OO_Gauge)]
+    Cottleston,
+
+    [DescriptionGauge("Crantock Junction", Gauges.O_Gauge)]
+    CrantockJunction,
+
+    [DescriptionGauge("Crooked House", Gauges.P4_Gauge)]
+    CrookedHouse,
+
+    [DescriptionGauge("Faringdon", Gauges.P4_Gauge)]
+    Faringdon,
+
+    [DescriptionGauge("Freshwater", Gauges.EM_Gauge)]
+    Freshwater,
+
+    [DescriptionGauge("Fryers Lane", Gauges.P4_Gauge)]
+    FryersLane,
+
+    [DescriptionGauge("Funville", Gauges.OO_Gauge)]
+    Funville,
+
+    [DescriptionGauge("Gara Bridge", Gauges.OO_Gauge)]
+    GaraBridge,
+
+    [DescriptionGauge("Hardwick Grange", Gauges.OO_Gauge)]
+    HardwickGrange,
+
+    [DescriptionGauge("Highland Sulzers", Gauges.P4_Gauge)]
+    HighlandSulzers,
+
+    [DescriptionGauge("Linbury", Gauges.O165_Gauge)]
+    Linbury,
+
+    [DescriptionGauge("Lochgorm", Gauges.OO_Gauge)]
+    Lochgorm,
+
+    [DescriptionGauge("Mewn Cof", Gauges.OO_Gauge)]
+    MewnCof,
+
+    [DescriptionGauge("Midchester", Gauges.OO_Gauge)]
+    Midchester,
+
+    [DescriptionGauge("Newfield", Gauges.O_Gauge)]
+    Newfield,
+
+    [DescriptionGauge("North Cornwall Brewery", Gauges.OO_Gauge)]
+    NorthCornwallBrewery,
+
+    [DescriptionGauge("Over the Fence", Gauges.O_Gauge)]
+    OverTheFence,
+
+    [DescriptionGauge("Penrhyn Quarries", Gauges.O165_Gauge)]
+    PenrhynQuarries,
+
+    [DescriptionGauge("Queensbury Depot", Gauges.O_Gauge)]
+    QueensburyDepot,
+
+    [DescriptionGauge("Red Hook Bay", Gauges.HO_Gauge)]
+    RedHookBay,
+
+    [DescriptionGauge("Richmond", Gauges._2mm)]
+    Richmond,
+
+    [DescriptionGauge("Seagone", Gauges.O165_Gauge)]
+    Seagone,
+
+    [DescriptionGauge("Studio Tour", Gauges.OO_Gauge)]
+    StudioTour,
+
+    [DescriptionGauge("Swaynton", Gauges.EM_Gauge)]
+    Swaynton,
+
+    [DescriptionGauge("The Estate", Gauges.OO9_Gauge)]
+    TheEstate,
+
+    [DescriptionGauge("Tidworth", Gauges.OO_Gauge)]
+    Tidworth,
+
+    [DescriptionGauge("Trains, Planes, Everything", Gauges.OO_Gauge)]
+    TrainsPlanesEverything,
+
+    [DescriptionGauge("Trelissick", Gauges.O_Gauge)]
+    Trelissick,
+
+    [DescriptionGauge("Wantage Tramway", Gauges.P4_Gauge)]
+    WantageTramway,
+
+    [DescriptionGauge("Wath Road", Gauges.N_Gauge)]
+    WathRoad,
+
+    [DescriptionGauge("Wedmore", Gauges.O_Gauge)]
+    Wedmore,
+
+    [DescriptionGauge("Welford Coppice", Gauges.OO9_Gauge)]
+    WelfordCoppice,
+
+    [DescriptionGauge("Wellpark", Gauges.OO_Gauge)]
+    Wellpark,
+
+    [DescriptionGauge("Zeedijk", Gauges.HO_Gauge)]
+    Zeedijk,
 }
