@@ -6,7 +6,7 @@ using RailwayWebBuilderCore.Configuration;
 using System.Net;
 using System.Text;
 
-namespace RailwayWebBuilderCore._Site.Railways.Reviews;
+namespace RailwayWebBuilderCore._Site.Railways.Review;
 
 [PageTitle("ReviewVideoPlaceholder.html")]
 [Navigation(NavigationTypes.Main, 2)]
@@ -21,7 +21,7 @@ public class ReviewVideoPage : PageDetails
         DontBuildPage = true;
     }
 
-    public Review Review { get; set; }
+    public _SiteData.Review Review { get; set; }
 
     public override void CreatePage()
     {
@@ -39,7 +39,7 @@ public class ReviewVideoPage : PageDetails
         // Breadcrumb
         WebPage.Append(@"<nav aria-label='breadcrumb' class='mb-3'>
   <ol class='breadcrumb'>
-    <li class='breadcrumb-item'><a href='Reviews.html'>Reviews</a></li>
+    <li class='breadcrumb-item'><a href='Review.html'>Reviews</a></li>
     <li class='breadcrumb-item active'>" + title + @"</li>
   </ol>
 </nav>");
@@ -100,11 +100,11 @@ public class ReviewVideoPage : PageDetails
 
         // YouTube link
         WebPage.Append($@"<a href='{WebUtility.HtmlEncode(Review.WatchUrl)}' class='btn btn-danger mr-2' target='_blank'>&#9654; Watch on YouTube</a>");
-        WebPage.Append(@"<a href='Reviews.html' class='btn btn-outline-secondary'>&larr; Back to Reviews</a>");
+        WebPage.Append(@"<a href='Review.html' class='btn btn-outline-secondary'>&larr; Back to Reviews</a>");
 
         WebPage.Append("</div>");
 
-        WebPage.HtmlPath = Constants.Reviews;
+        WebPage.HtmlPath = Constants.Review;
         WebPage.HtmlTitle = $"{Review.VideoId}.html";
         WebPage.SetRootAddress = RootAddress = @"E:\eWolfSiteUploads\Railways";
         WebPage.SetDontBuild = false;

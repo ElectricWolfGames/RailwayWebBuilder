@@ -6,9 +6,9 @@ using System.Linq;
 using System.Net;
 using System.Text;
 
-namespace RailwayWebBuilderCore._Site.Railways.Reviews;
+namespace RailwayWebBuilderCore._Site.Railways.Review;
 
-[PageTitle("Reviews.html")]
+[PageTitle("Review.html")]
 [Navigation(NavigationTypes.Main, 1)]
 public class ReviewsPage : PageDetails
 {
@@ -35,20 +35,20 @@ public class ReviewsPage : PageDetails
         WebPage.Append("<div class='container mt-4'>");
         WebPage.Append("<h2>Reviews</h2>");
         WebPage.Append("<p class='lead mb-2'>Our reviews of model railway locomotives and wagons, with a closer look at the detail and how they run.</p>");
-        WebPage.Append($@"<p class='mb-4'><a href='https://www.youtube.com/playlist?list={Review.PlaylistId}'
+        WebPage.Append($@"<p class='mb-4'><a href='https://www.youtube.com/playlist?list={_SiteData.Review.PlaylistId}'
   class='btn btn-danger' target='_blank'>&#9654; Watch the full playlist on YouTube</a></p>");
 
         WebPage.Append(BuildFilterBar());
 
-        foreach (string category in new[] { Review.Locomotive, Review.Wagon })
+        foreach (string category in new[] { _SiteData.Review.Locomotive, _SiteData.Review.Wagon })
         {
-            var reviews = Review.All.Where(r => r.Category == category).ToList();
+            var reviews = _SiteData.Review.All.Where(r => r.Category == category).ToList();
             if (reviews.Count == 0)
                 continue;
 
             WebPage.Append($"<h4 class='mt-4 mb-3 review-group'>{category}s</h4>");
             WebPage.Append("<div class='row review-group-row'>");
-            foreach (Review review in reviews)
+            foreach (_SiteData.Review review in reviews)
                 WebPage.Append(BuildCard(review));
             WebPage.Append("</div>");
         }
@@ -58,14 +58,14 @@ public class ReviewsPage : PageDetails
         WebPage.Output();
 
         // Generate individual review pages
-        foreach (var review in Review.All)
+        foreach (var review in _SiteData.Review.All)
         {
             var page = new ReviewVideoPage { Review = review };
             page.CreatePage();
         }
     }
 
-    private static string BuildCard(Review review)
+    private static string BuildCard(_SiteData.Review review)
     {
         string title = WebUtility.HtmlEncode(review.Title);
         string pageUrl = $"{review.VideoId}.html";
@@ -103,7 +103,7 @@ public class ReviewsPage : PageDetails
 
     private static string BuildFilterBar()
     {
-        var allTags = Review.All
+        var allTags = _SiteData.Review.All
             .SelectMany(r => r.Tags.Prepend(r.Category))
             .Distinct()
             .OrderBy(t => t)
