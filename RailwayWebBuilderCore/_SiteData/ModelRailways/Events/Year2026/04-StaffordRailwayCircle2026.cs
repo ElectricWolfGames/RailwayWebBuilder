@@ -15,13 +15,13 @@ public class StaffordRailwayCircle2026 : ModelEventPageDetails, IBlogger
         Location = new StaffordCountyShowground();
         EventDates = "Sat 26th - Sun 27th September";
         Descrption = "Stafford Railway Circle";
-        ImagesPath = Constants.RawDataPath + @"ModelEvents\2024-09-26 StaffordRailwayCircle";
+        ImagesPath = Constants.RawDataPath + @"ModelEvents\2026-09-26 StaffordRailwayCircle";
         TripDate = new DateTime(2026, 09, 26);
 
-        YouTubeLink = "https://www.youtube.com/embed/???????????";
+        YouTubeLink = "";
         ImageFolder = "20260926-StaffordRailwayCircle";
         Title = "Stafford Railway Circle 2026";
-        ImagePreview = "?????????-thumb.JPG";
+        ImagePreview = "IMG_9228-thumb.JPG";
 
         Layouts.Add(new LayoutDetails(LayoutNamesEnums.AlbertRoad));
         Layouts.Add(new LayoutDetails(LayoutNamesEnums.Auswiss));
