@@ -1774,4 +1774,22 @@ public enum LayoutNamesEnums
 
     [DescriptionGauge("Zeedijk", Gauges.HO_Gauge)]
     Zeedijk,
+
+    [DescriptionGauge("Brookfield Park", Gauges.HO_Gauge)]
+    BrookfieldPark,
+
+    [DescriptionGauge("Elmton Bromway", Gauges.OO_Gauge)]
+    ElmtonBromway,
+
+    [DescriptionGauge("Llabonk", Gauges.OO9_Gauge)]
+    Llabonk,
+
+    [DescriptionGauge("Manvers Street", Gauges._4mm)]
+    ManversStreet,
+
+    [DescriptionGauge("Orestone Quay", Gauges.OO_Gauge)]
+    OrestoneQuay,
+
+    [DescriptionGauge("The Warren", Gauges.OO_Gauge)]
+    TheWarren,
 }

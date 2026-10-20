@@ -58,6 +58,9 @@ public enum Gauges
     [Description("3mm")]
     _3mm,
 
+    [Description("4mm")]
+    _4mm,
+
     [Description("45mm")]
     _45mm,
 
