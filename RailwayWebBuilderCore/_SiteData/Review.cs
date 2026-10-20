@@ -18,6 +18,18 @@ public class Review
     {
         new()
         {
+            VideoId = "srUnF6mzCD0",
+            Title = "Heljan Class 47 – A Look Back at the 2002 Model | British Rail Class 47",
+            Category = Locomotive,
+            Published = "18 September 2026",
+            Duration = "10:28",
+            Model = "Heljan Class 47 D1519",
+            Details = new List<string> { "BR two-tone green", "OO gauge (4mm scale)", "DCC Ready" },
+            Description = "In this video we take a look at the Heljan Class 47 model, dating from around 2002, and see how this early Heljan offering stands up today.\n\nThe Class 47 is one of Britain's most recognisable diesel locomotives, and Heljan produced a detailed model of this popular prototype during the early 2000s.",
+            Tags = new List<string> { "Diesel", "Heljan" },
+        },
+        new()
+        {
             VideoId = "D-5SpCvPoW8",
             Title = "MR 483 Class 4-4-0 Review | A Closer Look at This Model Railway Locomotive",
             Category = Locomotive,

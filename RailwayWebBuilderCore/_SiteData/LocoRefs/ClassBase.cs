@@ -146,38 +146,40 @@ public class ClassBase : IDieselClass, ITypeAndOrigin
             files = files.Except(toRemove).ToList();
         }
          */
-
-        var filesOnDrive = Directory.GetFiles(LookInFolders, $"*{tag}*.JPG", SearchOption.AllDirectories);
-        foreach (string file in filesOnDrive)
+        if (File.Exists(LookInFolders))
         {
-            bool skip = false;
-            if (file.ToLower().Contains("edit"))
+            var filesOnDrive = Directory.GetFiles(LookInFolders, $"*{tag}*.JPG", SearchOption.AllDirectories);
+            foreach (string file in filesOnDrive)
             {
-                continue;
-            }
-
-            string newPath = $"{rawPath}\\{Path.GetFileName(file)}";
-
-            foreach (var ignoreTemp in ignore)
-            {
-                if (!string.IsNullOrWhiteSpace(ignoreTemp))
+                bool skip = false;
+                if (file.ToLower().Contains("edit"))
                 {
-                    if (file.Contains(ignoreTemp))
+                    continue;
+                }
+
+                string newPath = $"{rawPath}\\{Path.GetFileName(file)}";
+
+                foreach (var ignoreTemp in ignore)
+                {
+                    if (!string.IsNullOrWhiteSpace(ignoreTemp))
                     {
-                        skip = true;
+                        if (file.Contains(ignoreTemp))
+                        {
+                            skip = true;
+                        }
                     }
                 }
-            }
 
-            if (skip)
-            {
-                continue;
-            }
+                if (skip)
+                {
+                    continue;
+                }
 
-            if (!File.Exists(newPath))
-            {
-                Directory.CreateDirectory(rawPath);
-                File.Copy(file, newPath);
+                if (!File.Exists(newPath))
+                {
+                    Directory.CreateDirectory(rawPath);
+                    File.Copy(file, newPath);
+                }
             }
         }
     }

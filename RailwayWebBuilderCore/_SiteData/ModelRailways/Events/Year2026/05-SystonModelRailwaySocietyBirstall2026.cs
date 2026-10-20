@@ -4,10 +4,13 @@ using RailwayWebBuilderCore.Data;
 using RailwayWebBuilderCore.Enums;
 using RailwayWebBuilderCore.Interfaces;
 using System;
+using System.ComponentModel.Design;
 
 namespace RailwayWebBuilderCore._SiteData.ModelRailways.Events.Year2026;
 
-public class SystonModelRailwaySocietyBirstall2026 : ModelEventPageDetails, IBlogger
+/*
+
+public class SystonModelRailwaySocietyBirstall2026 : ModelEventPageDetails
 {
     public SystonModelRailwaySocietyBirstall2026()
     {
@@ -43,16 +46,4 @@ public class SystonModelRailwaySocietyBirstall2026 : ModelEventPageDetails, IBlo
             "Birstall Social Club",
             "Leicestershire", });
     }
-
-    public IBlog GetBlog()
-    {
-        return new Blog
-        {
-            Name = "Syston Model Railway Society",
-            Date = new DateTime(2026, 09, 28),
-            Paragraph = "We visited the Syston Model Railway Society on the 3rd and 4th October 2026, lots of amazing models displays.",
-            Link = $"{Constants.ModelEvents}/20261003-Birstall/index.html",
-            ModelEvent = this,
-        };
-    }
-}
+}*/
