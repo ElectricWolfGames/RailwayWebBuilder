@@ -18,6 +18,26 @@ public class Review
     {
         new()
         {
+            VideoId = "FCtjFzXiOiM",
+            Title = "Hornby Spam Cans Reviewed (OO Gauge)",
+            Category = Locomotive,
+            Published = "11 October 2026",
+            Duration = "14:30",
+            Model = "Hornby Bulleid Pacifics – six models",
+            Details = new List<string>
+            {
+                "R3632 East Asiatic Company",
+                "R3860 United States Lines",
+                "R3649 Ellerman Lines",
+                "R3716 Holland America Line",
+                "R3866TMC Winston Churchill",
+                "R1119 Boscastle",
+            },
+            Description = "I've taken a look at the Hornby Bulleid locos; I have six Spam cans on loan to take a look at.",
+            Tags = new List<string> { "Steam", "Hornby", "Southern" },
+        },
+        new()
+        {
             VideoId = "srUnF6mzCD0",
             Title = "Heljan Class 47 – A Look Back at the 2002 Model | British Rail Class 47",
             Category = Locomotive,

@@ -34,7 +34,7 @@ public class Layout_Episode_005 : MistyLayoutBase, IBlogger
             Date = When,
             Link = $"{Constants.MVRLayouts}/index.html",
             Paragraph = "Weathering and Bridges",
-            KeyImage = $@"{Constants.MVRLayouts}\images\{When.ToString("yyyyMMdd")}\IMG_8994-thumb.JPG",
+            KeyImage = $@"{Constants.MVRLayouts}\images\{When.ToString("yyyyMMdd")}\IMG_9247-thumb.JPG",
         };
     }
 }
