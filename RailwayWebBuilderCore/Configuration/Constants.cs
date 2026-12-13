@@ -6,6 +6,12 @@ public static class Constants
 
     public const string _aRootPath = _aaDriveLetter + @"eWolfSiteUploads\Railways\";
 
+    public const string BriefHistory = @"A brief history of";
+
+    public const string BriefHistoryNotes = _aaDriveLetter + @"Trains\Misty Valley Railway\A brief history of\_Done\";
+
+    public const string BriefHistoryPath = @"Railways\" + BriefHistory;
+
     public const string _LocomotiveName = "Locomotives";
 
     public const string _StationFolder = "Stations" + @"\";

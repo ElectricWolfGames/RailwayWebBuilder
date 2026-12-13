@@ -18,6 +18,17 @@ public class Review
     {
         new()
         {
+            VideoId = "kN8J6WCeA6Q",
+            Title = "Heljan BR Class 42 Warship | Review & Running Session",
+            Category = Locomotive,
+            Published = "10 November 2026",
+            Duration = "13:33",
+            Model = "Heljan BR Class 42 Warship",
+            Description = "Join us as we take a closer look at the Heljan BR Class 42 Warship, one of British Railways' most distinctive diesel locomotives.\n\nIntroduced in the late 1950s, the Class 42 Warships were diesel-hydraulic locomotives designed for the Western Region. With their distinctive shape, impressive performance and powerful engines, they became a familiar sight on express passenger services across the West Country.\n\nIn this video, we'll be exploring the Heljan model, looking at its detailing, finish, and overall appearance before seeing it out on the rails and comparing it with Bachmann's Class 42.",
+            Tags = new List<string> { "Diesel", "Heljan", "Bachmann", "Comparison" },
+        },
+        new()
+        {
             VideoId = "FCtjFzXiOiM",
             Title = "Hornby Spam Cans Reviewed (OO Gauge)",
             Category = Locomotive,
